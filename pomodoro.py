@@ -1,5 +1,5 @@
+# -*- coding: utf-8 -*-
 import tkinter as tk
-from tkinter import font as tkfont
 import winsound
 import threading
 
@@ -38,8 +38,6 @@ class PomodoroApp(tk.Tk):
         self._apply_mode()
 
     def _build_ui(self):
-        pad = {"padx": 30, "pady": 10}
-
         self.mode_label = tk.Label(self, text="", font=("Segoe UI", 14),
                                    bg=COLORS["work"]["bg"], fg="#ffffff")
         self.mode_label.pack(pady=(30, 0))
@@ -50,7 +48,7 @@ class PomodoroApp(tk.Tk):
         self.timer_label.pack()
 
         self.pomodoro_label = tk.Label(self, text="", font=("Segoe UI", 11),
-                                       bg=COLORS["work"]["bg"], fg="#ffdddd")
+                                       bg=COLORS["work"]["bg"], fg="#ddffdd")
         self.pomodoro_label.pack(pady=(0, 10))
 
         btn_frame = tk.Frame(self, bg=COLORS["work"]["bg"])
@@ -74,20 +72,17 @@ class PomodoroApp(tk.Tk):
     def _apply_mode(self):
         c = COLORS[self.mode]
         self.configure(bg=c["bg"])
-        for widget in (self.mode_label, self.timer_label,
-                       self.pomodoro_label):
+        for widget in (self.mode_label, self.timer_label, self.pomodoro_label):
             widget.configure(bg=c["bg"])
-        self.mode_label.configure(fg=c["fg"],
-                                  text=LABELS[self.mode])
+        self.mode_label.configure(fg=c["fg"], text=LABELS[self.mode])
         for btn in (self.start_btn, self.reset_btn, self.skip_btn):
             btn.configure(bg=c["btn"], fg=c["fg"],
                           activebackground=c["bg"],
                           activeforeground=c["fg"])
 
         done = self.pomodoros_done
-        dots = "🍅" * done if done else "—"
         self.pomodoro_label.configure(
-            text=f"已完成 {done} 个番茄  {dots}"
+            text=f"已完成 {done} 个番茄"
         )
 
     def _update_display(self):
